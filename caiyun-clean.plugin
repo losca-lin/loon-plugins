@@ -1,0 +1,16 @@
+#!name=彩云天气净化
+#!desc=去广告 + 旧版 SVIP 解锁
+#!author=ddgksf2013
+
+[Script]
+http-response ^https?:\/\/biz\.cyapi\.cn\/api\/v\d\/user_detail script-path=https://cdn.jsdelivr.net/gh/ddgksf2013/Scripts@master/caiyun_json.js, requires-body=true, tag=彩云, enabled=true
+http-response ^https?:\/\/biz\.cyapi\.cn\/v\d\/user script-path=https://cdn.jsdelivr.net/gh/ddgksf2013/Scripts@master/caiyun_json.js, requires-body=true, tag=彩云, enabled=true
+http-response ^https?:\/\/wrapper\.cyapi\.cn\/v\d\/activity script-path=https://cdn.jsdelivr.net/gh/ddgksf2013/Scripts@master/caiyun_json.js, requires-body=true, tag=彩云, enabled=true
+http-response ^https?:\/\/api\.caiyunapp\.com\/v\d\/activity script-path=https://cdn.jsdelivr.net/gh/ddgksf2013/Scripts@master/caiyun_json.js, requires-body=true, tag=彩云, enabled=true
+http-response ^https?:\/\/starplucker\.cyapi\.cn\/v\d/operation script-path=https://cdn.jsdelivr.net/gh/ddgksf2013/Scripts@master/caiyun_json.js, requires-body=true, tag=彩云, enabled=true
+http-response ^https?:\/\/starplucker\.cyapi\.cn\/v\d/notification script-path=https://cdn.jsdelivr.net/gh/ddgksf2013/Scripts@master/caiyun_json.js, requires-body=true, tag=彩云, enabled=true
+http-response ^https?:\/\/starplucker\.cyapi\.cn\/v\d/config script-path=https://cdn.jsdelivr.net/gh/ddgksf2013/Scripts@master/caiyun_json.js, requires-body=true, tag=彩云, enabled=true
+http-response ^https?:\/\/starplucker\.cyapi\.cn\/v\d/campaigns script-path=https://cdn.jsdelivr.net/gh/ddgksf2013/Scripts@master/caiyun_json.js, requires-body=true, tag=彩云, enabled=true
+
+[Mitm]
+hostname = *.cyapi.cn, *.caiyunapp.com
