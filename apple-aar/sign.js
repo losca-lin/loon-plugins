@@ -8,6 +8,7 @@ const headers = {
   "Referer": "https://servicewechat.com/"
 };
 function notify(title, subtitle, days) {
+  console.log("[Apple授权店签到] " + subtitle + "，连签=" + days);
   const body = JSON.stringify({
     operationName: "memberInfoGql",
     variables: {},
@@ -22,11 +23,13 @@ function notify(title, subtitle, days) {
     try {
       const p = JSON.parse(data).data.memberInfo.points[0].currentRemainingAmount;
       points = "积分：" + Math.floor(p) + "\n";
-    } catch (e) {}
+      console.log("[Apple授权店签到] 当前积分=" + Math.floor(p));
+    } catch (e) { console.log("[Apple授权店签到] 积分查询失败: " + e); }
     $notification.post(title, subtitle, points + "连续签到：" + days + " 天");
     $done();
   });
 }
+console.log("[Apple授权店签到] 开始签到，token " + (token ? "已保存" : "未保存"));
 if (!token) {
   $notification.post("Apple授权店签到", "还没有登录状态", "打开一次小程序会员中心即可自动保存");
   $done();
@@ -42,21 +45,25 @@ if (!token) {
     body: body
   }, (err, resp, data) => {
     if (err) {
+      console.log("[Apple授权店签到] 请求失败: " + err);
       $notification.post("Apple授权店签到", "签到请求失败", String(err));
       $done();
     } else {
       try {
         const j = JSON.parse(data);
         const r = j.data && j.data.signIn;
+        console.log("[Apple授权店签到] signIn HTTP=" + (resp && resp.status) + " body=" + data);
         if (r && r.alreadySigned) {
           notify("Apple授权店签到", "今日已签", r.continuousDays);
         } else if (r) {
           notify("Apple授权店签到", "签到成功 +" + r.rewardValue + " 积分", r.continuousDays);
         } else {
+          console.log("[Apple授权店签到] 无 signIn 数据，登录可能已失效");
           $notification.post("Apple授权店签到", "登录可能已失效", "打开一次小程序会员中心刷新登录状态");
           $done();
         }
       } catch (e) {
+        console.log("[Apple授权店签到] 解析失败: " + e + " body=" + data);
         $notification.post("Apple授权店签到", "响应解析失败", "状态码 " + (resp && resp.status));
         $done();
       }

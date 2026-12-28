@@ -7,8 +7,9 @@ try {
     const old = $persistentStore.read(KEY);
     if (old !== token) {
       $persistentStore.write(token, KEY);
+      console.log("[Apple授权店签到] token 已更新保存");
       $notification.post("Apple授权店签到", "登录状态已更新", "自动签到 token 已保存到本机");
     }
   }
-} catch (e) {}
+} catch (e) { console.log("[Apple授权店签到] 抓 token 失败: " + e); }
 $done({});
