@@ -1,11 +1,11 @@
 #!name=Apple授权专营店自动签到
-#!desc=打开小程序自动保存登录状态，每天00:07自动签到赚积分（连签第7天+120）
+#!desc=打开小程序自动保存登录状态，每天08:18自动签到赚积分（连签第7天+120）
 #!author=losca-lin
 #!loon_version=3.5.1(983)
 
 [Script]
 http-request ^https://apple-crm-miniprogram\.baozun\.com/api/graphql/ script-path=https://raw.githubusercontent.com/losca-lin/loon-plugins/img/apple-aar/capture.js, tag=Apple授权店签到-抓Token, enable=true
-cron "7 0 * * *" script-path=https://raw.githubusercontent.com/losca-lin/loon-plugins/img/apple-aar/sign.js, tag=Apple授权店自动签到, timeout=60, enable=true
+cron "18 8 * * *" script-path=https://raw.githubusercontent.com/losca-lin/loon-plugins/img/apple-aar/sign.js, tag=Apple授权店自动签到, timeout=60, enable=true
 
 [Mitm]
 hostname = apple-crm-miniprogram.baozun.com
